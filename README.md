@@ -1,0 +1,1 @@
+# smart-drawing-recognition
