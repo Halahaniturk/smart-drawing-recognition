@@ -1,0 +1,11 @@
+circle     n= 122876  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=2  ink=24.6%
+square     n= 125145  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=4  ink=26.0%
+triangle   n= 123170  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=4  ink=22.7%
+hexagon    n= 142435  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=16  ink=21.7%
+star       n= 137619  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=1  ink=28.7%
+line       n= 143549  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=11505  ink=9.5%
+house      n= 135420  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=1  ink=29.5%
+sun        n= 133781  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=1  ink=27.7%
+tree       n= 144721  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=2  ink=29.0%
+apple      n= 144722  shape_ok=True  dtype=uint8  min=0 max=255  empty=0  duplicates=1  ink=25.9%
+Identical images shared between classes: 152

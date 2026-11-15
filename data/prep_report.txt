@@ -1,0 +1,25 @@
+circle     original= 122876  within-class duplicates removed=2
+square     original= 125145  within-class duplicates removed=4
+triangle   original= 123170  within-class duplicates removed=4
+hexagon    original= 142435  within-class duplicates removed=16
+star       original= 137619  within-class duplicates removed=1
+line       original= 143549  within-class duplicates removed=11505
+house      original= 135420  within-class duplicates removed=1
+sun        original= 133781  within-class duplicates removed=1
+tree       original= 144721  within-class duplicates removed=2
+apple      original= 144722  within-class duplicates removed=1
+Images found in more than one class (removed from all): 109
+circle     usable after cleaning=122862
+square     usable after cleaning=125115
+triangle   usable after cleaning=123154
+hexagon    usable after cleaning=142390
+star       usable after cleaning=137603
+line       usable after cleaning=131944
+house      usable after cleaning=135409
+sun        usable after cleaning=133772
+tree       usable after cleaning=144705
+apple      usable after cleaning=144710
+train images=20000
+val   images=5000
+test  images=5000
+Identical images shared between splits (must be 0): 0
