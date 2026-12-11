@@ -1,0 +1,88 @@
+{
+  "class_order_matches_config": true,
+  "train_shape": [
+    20000,
+    28,
+    28
+  ],
+  "train_empty_images": 0,
+  "train_pixel_range": [
+    0,
+    255
+  ],
+  "val_shape": [
+    5000,
+    28,
+    28
+  ],
+  "val_empty_images": 0,
+  "val_pixel_range": [
+    0,
+    255
+  ],
+  "test_shape": [
+    5000,
+    28,
+    28
+  ],
+  "test_empty_images": 0,
+  "test_pixel_range": [
+    0,
+    255
+  ],
+  "class_balance": {
+    "train": {
+      "circle": 2000,
+      "square": 2000,
+      "triangle": 2000,
+      "hexagon": 2000,
+      "star": 2000,
+      "line": 2000,
+      "house": 2000,
+      "sun": 2000,
+      "tree": 2000,
+      "apple": 2000
+    },
+    "val": {
+      "circle": 500,
+      "square": 500,
+      "triangle": 500,
+      "hexagon": 500,
+      "star": 500,
+      "line": 500,
+      "house": 500,
+      "sun": 500,
+      "tree": 500,
+      "apple": 500
+    },
+    "test": {
+      "circle": 500,
+      "square": 500,
+      "triangle": 500,
+      "hexagon": 500,
+      "star": 500,
+      "line": 500,
+      "house": 500,
+      "sun": 500,
+      "tree": 500,
+      "apple": 500
+    }
+  },
+  "duplicate_images_in_prepared_data": 0,
+  "identical_images_shared_between_splits": {
+    "train-val": 0,
+    "train-test": 0,
+    "val-test": 0
+  },
+  "manifest_rows": 30000,
+  "manifest_unique_item_ids": true,
+  "train_manifest_hash_mismatches": 0,
+  "train_manifest_label_mismatches": 0,
+  "val_manifest_hash_mismatches": 0,
+  "val_manifest_label_mismatches": 0,
+  "test_manifest_hash_mismatches": 0,
+  "test_manifest_label_mismatches": 0,
+  "source_group": "not available: Quick, Draw! bitmaps carry no drawer identifier, so items cannot be grouped by drawer",
+  "problems": [],
+  "all_checks_passed": true
+}

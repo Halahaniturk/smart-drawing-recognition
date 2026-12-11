@@ -1,0 +1,42 @@
+{
+  "threshold_pixels": 15,
+  "rule": "flag if < 2% of 784 pixels differ",
+  "val": {
+    "n": 5000,
+    "flagged": 439,
+    "flagged_percent": 8.78,
+    "flagged_same_class": 370,
+    "flagged_per_class": {
+      "circle": 0,
+      "square": 1,
+      "triangle": 0,
+      "hexagon": 0,
+      "star": 1,
+      "line": 432,
+      "house": 1,
+      "sun": 0,
+      "tree": 3,
+      "apple": 1
+    },
+    "median_nearest_distance": 74.0
+  },
+  "test": {
+    "n": 5000,
+    "flagged": 413,
+    "flagged_percent": 8.26,
+    "flagged_same_class": 351,
+    "flagged_per_class": {
+      "circle": 1,
+      "square": 5,
+      "triangle": 1,
+      "hexagon": 1,
+      "star": 1,
+      "line": 403,
+      "house": 0,
+      "sun": 0,
+      "tree": 0,
+      "apple": 1
+    },
+    "median_nearest_distance": 74.0
+  }
+}
