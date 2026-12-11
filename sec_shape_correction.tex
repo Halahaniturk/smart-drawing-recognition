@@ -1,0 +1,38 @@
+% Section for the team Stage 3 report -- Canvas and shape correction (Leen Sawalha).
+% Insert with \input{sec_shape_correction.tex}. Needs: graphicx, booktabs, amsmath.
+\subsection{Shape-correction module}
+
+\paragraph{Correction set and partition.}
+The correction set is separate from the 28$\times$28 classification data. It holds 150 drawings for each of the five correctable classes (circle, square, triangle, hexagon, line), 750 in total, taken from the Quick, Draw! simplified stroke files (CC BY 4.0) and rendered as 256$\times$256 binary masks (white strokes on black). Each class is split into 50 tuning and 100 reporting drawings with a fixed seed. The manifest (\texttt{manifest.csv}) lists class, drawing identifier and split for every item. All parameters are chosen on the tuning half; the reporting half is not used for any selection, and its results are reported at Stage 5.
+% TODO (add if you ran them): readability / empty-mask check, duplicate check, seed value.
+
+\paragraph{Baseline workflow.}
+For a mask and a predicted label, the module (i) applies morphological closing with an elliptical kernel of size 2\% of the longer image side, to bridge small gaps; (ii) takes all stroke pixels and their convex hull, so open or multi-stroke sketches still give one closed outline; (iii) fits the class model: least-squares (Kasa) circle on the stroke pixels, minimum-area rotated rectangle for the square, Douglas--Peucker approximation of the hull with tolerance $\varepsilon\cdot$perimeter for the triangle (falling back to the minimum enclosing triangle) and the hexagon (regular hexagon from centroid, mean radius and orientation), and a Huber-weighted line fit clipped to the stroke extent; (iv) checks validity (intended type and vertex count, area $\ge 5\%$ of the bounding box, line length $\ge 20\%$ of the diagonal, output inside the bounding box enlarged by 10\%). Invalid outputs are marked \emph{failed} and the original drawing is kept. Closeness is measured by the size-normalised symmetric Chamfer distance $d$ of the proposal; a correction succeeds if it is valid and $d \le 0.05$ (threshold fixed before evaluation).
+
+\paragraph{Initial evaluation (experiment E3, tuning half).}
+E3 varies only the tolerance $\varepsilon$ for the triangle, with data and procedure fixed ($n=50$ tuning triangles per value). Table~\ref{tab:e3} shows that small tolerances rarely give exactly three vertices; $\varepsilon=0.04$ gives the highest success rate and was selected. A synthetic sanity test (noisy, open strokes of all five classes) corrects every class with $d$ between 0.004 and 0.019.
+
+\begin{table}[h]
+\centering
+\caption{E3 on the tuning half: triangle tolerance ($n=50$).}
+\label{tab:e3}
+\begin{tabular}{lcccc}
+\toprule
+$\varepsilon$ & Valid & Success & Mean $d$ & Median $d$ \\
+\midrule
+0.01 & 14\% & 14\% & 0.0131 & 0.0127 \\
+0.02 & 48\% & 48\% & 0.0160 & 0.0154 \\
+0.04 & 88\% & 88\% & 0.0196 & 0.0176 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\IfFileExists{fig_correction_examples.png}{\includegraphics[width=\linewidth]{fig_correction_examples.png}}{\fbox{\parbox{0.9\linewidth}{\centering Place \texttt{fig\_correction\_examples.png} here (original contour in blue, corrected outline in red).}}}
+\caption{Original strokes (blue) and corrected outlines (red) for the five classes.}
+\end{figure}
+
+\paragraph{Response to Stage 2 feedback and next steps.}
+% TODO: add one or two sentences answering the Stage 2 feedback on this module.
+Next experiments: (1) report per-class results on the tuning half and set $\varepsilon$ for the hexagon, which also uses Douglas--Peucker; (2) add a self-intersection check for the hexagon and an aspect-ratio check for the square, since the current checks do not detect crossed edges or non-square rectangles; (3) separate stray strokes from the main shape before the hull; (4) the two-rater visual check on 10 examples per class and the 100 mouse drawings for geometric transfer.
