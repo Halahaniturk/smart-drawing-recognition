@@ -78,8 +78,15 @@ def load_models() -> dict:
         models["SVM (HOG + Hu)"] = SVMBaselineClassifier.load(svm_path)
     cnn_path = MODELS_DIR / "cnn.pt"
     if cnn_path.exists():
+        import torch
         from sdr.models.cnn import CNNClassifier          # Tasneem's interface
-        models["CNN"] = CNNClassifier.load(cnn_path)
+        if hasattr(CNNClassifier, "load"):
+            models["CNN"] = CNNClassifier.load(cnn_path)
+        else:                                             # file saved with torch.save(model.state_dict())
+            cnn = CNNClassifier()
+            cnn.model.load_state_dict(torch.load(cnn_path, map_location="cpu"))
+            cnn.model.eval()
+            models["CNN"] = cnn
     if not models:
         raise SystemExit("No model files found in models/.")
     return models
