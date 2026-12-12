@@ -1,0 +1,59 @@
+% Section for the team Stage 3 report -- Canvas and shape correction (Leen Sawalha).
+% Insert with \input{sec_shape_correction.tex}. Needs: graphicx, booktabs, amsmath.
+% Every number below comes from Smart_Drawing_Recognition_Shape_Correction_Clean.ipynb (tuning split only).
+\subsection{Shape-correction module}
+
+\paragraph{Correction set and partition.}
+The correction set is separate from the 28$\times$28 classification data. It holds 150 drawings for each of the five correctable classes (circle, square, triangle, hexagon, line), 750 in total. They come from the Quick, Draw! simplified stroke files (CC BY 4.0); only drawings marked as recognised are kept, and 150 per class are drawn by reservoir sampling with seed 42. Each drawing is rendered as a 256$\times$256 binary mask (stroke width 3), and the notebook stops with an error if a mask is empty. Each class is split with seed 42 into 50 tuning and 100 reporting drawings. The manifest (\texttt{manifest.csv}) lists file name, label, split, \texttt{key\_id}, source file and index, image size and foreground-pixel count. Classes are balanced by construction. All parameters are chosen on the tuning half; the reporting half is not used for any selection and its results are reported at Stage 5.
+% TODO (add if you ran them): duplicate-drawing check and its result.
+
+\paragraph{Baseline workflow.}
+Each mask is reduced to its largest external contour. The class-specific correction is then applied: a Kasa least-squares circle; a square built from the minimum-area rectangle, with its side optimised on the Chamfer distance; a triangle from Douglas--Peucker approximation of the convex hull with tolerance $\varepsilon\cdot$perimeter (a drawing that does not give exactly three vertices counts as failed); a hexagon from the same approximation, with tolerance swept from 0.005 to 0.08 until six vertices remain; and a least-squares line clipped to the extent of the contour. A correction is valid if all its points lie inside the contour's bounding box enlarged by 10\%, it has the intended vertex count, and its area is at least 5\% of the bounding box (line length at least 20\% of the diagonal). Invalid outputs are marked \emph{failed}. Closeness is the size-normalised symmetric Chamfer distance $d$ of the proposal, and a correction succeeds if it is valid and $d \le 0.05$ (threshold fixed in advance).
+
+\paragraph{Initial evaluation (tuning half).}
+Experiment E3 varies only the triangle tolerance $\varepsilon$ ($n=50$ tuning triangles per value). Table~\ref{tab:e3} shows that small tolerances rarely give exactly three vertices, and $\varepsilon=0.04$ was selected. Table~\ref{tab:cls} gives correction-only results with the true label on all 250 tuning drawings: 224 succeed (89.6\%).
+
+\begin{table}[h]
+\centering
+\caption{E3 on the tuning half: triangle tolerance ($n=50$).}
+\label{tab:e3}
+\begin{tabular}{lcccc}
+\toprule
+$\varepsilon$ & Valid & Success & Mean $d$ & Median $d$ \\
+\midrule
+0.01 & 14\% & 14\% & 0.0131 & 0.0127 \\
+0.02 & 48\% & 48\% & 0.0160 & 0.0154 \\
+0.04 & 88\% & 88\% & 0.0196 & 0.0176 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Correction-only results on the tuning half (true label, $n=50$ per class).}
+\label{tab:cls}
+\begin{tabular}{lcccc}
+\toprule
+Class & Valid & Success & Mean $d$ & Median $d$ \\
+\midrule
+Circle   & 94\% & 92\% & 0.0246 & 0.0236 \\
+Square   & 98\% & 80\% & 0.0326 & 0.0276 \\
+Triangle & 88\% & 88\% & 0.0196 & 0.0176 \\
+Hexagon  & 96\% & 96\% & 0.0134 & 0.0128 \\
+Line     & 94\% & 92\% & 0.0094 & 0.0068 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{End-to-end check with the SVM baseline.}
+Aya's saved SVM was used unchanged: the 256$\times$256 mask is passed to its \texttt{predict\_proba}, and the predicted class selects the correction. On the 250 tuning drawings the SVM is correct for 159 (63.6\%), a correction is attempted for 220, and 90.0\% of the attempts succeed. Strict end-to-end success (correct class and successful correction) is 148 of 250 (59.2\%). The main cause is that none of the 50 tuning circles is classified as a circle; most are labelled hexagon. This is a classification issue to investigate with the baseline owner, not a correction issue.
+
+\begin{figure}[h]
+\centering
+\IfFileExists{fig_correction_examples.png}{\includegraphics[width=\linewidth]{fig_correction_examples.png}}{\fbox{\parbox{0.9\linewidth}{\centering Place \texttt{fig\_correction\_examples.png} here (original contour in blue, corrected outline in red).}}}
+\caption{Original contour (blue) and corrected outline (red), one drawing per class.}
+\end{figure}
+
+\paragraph{Response to Stage 2 feedback and next steps.}
+% TODO: add one or two sentences answering the Stage 2 feedback on this module.
+Next experiments: (1) a self-intersection check for the hexagon and an aspect check for the square (nine tuning squares are valid but exceed $d=0.05$); (2) with the baseline owner, find why circles are classified as hexagons before any end-to-end claim; (3) the two-rater visual check on 10 examples per class and the 100 mouse drawings for geometric transfer.
