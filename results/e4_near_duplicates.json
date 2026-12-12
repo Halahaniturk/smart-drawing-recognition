@@ -1,0 +1,18 @@
+{
+  "flagged_val_items": 439,
+  "models": {
+    "SVM (HOG + Hu)": {
+      "all": {
+        "n": 5000,
+        "macro_f1": 0.9153,
+        "line_f1": 0.9594
+      },
+      "without_flagged": {
+        "n": 4561,
+        "macro_f1": 0.895,
+        "line_f1": 0.7482,
+        "line_items_left": 68
+      }
+    }
+  }
+}

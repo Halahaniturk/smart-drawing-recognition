@@ -1,0 +1,23 @@
+% Visual check of shape correction -- results for the report (Hala).
+\paragraph{Visual check.} As a secondary measure of correction quality, two team members who did not write the correction code (Hala Alturk and Tasneem Alqudah) independently rated 50 corrected drawings, ten per correctable class, sampled with seed 42 from the reporting split and shown in shuffled order. Each rater marked a correction as acceptable only if the corrected shape had the intended type and matched the original drawing in position and size. The raters agreed on 48 of the 50 drawings (96\%, Cohen's $\kappa = 0.87$), and both accepted 40 of them (80\%). Table~\ref{tab:visual} gives the results per class.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Visual check of 50 corrected drawings (10 per class, reporting split). ``Metric success'' is the automatic criterion (valid fit and $d \le 0.05$).}
+  \label{tab:visual}
+  \begin{tabular}{lccccc}
+    \toprule
+    Class & Rater 1 & Rater 2 & Both accept & Agreement & Metric success \\
+    \midrule
+    Circle   & 8/10  & 8/10  & 8/10  & 10/10 & 7/10 \\
+    Square   & 7/10  & 7/10  & 7/10  & 10/10 & 9/10 \\
+    Triangle & 10/10 & 10/10 & 10/10 & 10/10 & 10/10 \\
+    Hexagon  & 7/10  & 5/10  & 5/10  & 8/10  & 10/10 \\
+    Line     & 10/10 & 10/10 & 10/10 & 10/10 & 10/10 \\
+    \midrule
+    Total    & 42/50 & 40/50 & 40/50 & 48/50 & 46/50 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Triangles and lines were accepted in every case. The two disagreements and most rejections concern hexagons: all ten hexagon corrections passed the automatic criterion, yet both raters accepted only five, which suggests that the Chamfer threshold is too lenient for six-sided shapes, where a fitted polygon can stay close to the strokes while its vertices fall in visibly different places. For circles and squares the human and automatic judgements largely agree: three of the drawings both raters rejected (images 029, 032 and 033) also failed the automatic criterion. Because the sample is small (ten drawings per class) and the raters are team members, these results are indicative rather than conclusive.
