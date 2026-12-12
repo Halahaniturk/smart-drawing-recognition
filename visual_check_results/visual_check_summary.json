@@ -1,0 +1,12 @@
+{
+  "raters": [
+    "Hala Alturk",
+    "Tasneem Alqudah"
+  ],
+  "n_images": 50,
+  "agreement": 0.96,
+  "cohen_kappa": 0.865,
+  "accepted_by_both": 40,
+  "split": "reporting",
+  "seed": 42
+}
