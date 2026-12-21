@@ -6,3 +6,10 @@ SVM (HOG + Hu),dilate 1px,5000,0.8171,0.8246,0.0982
 SVM (HOG + Hu),rotate +30 (optional),5000,0.4899,0.5376,0.4254
 SVM (HOG + Hu),rotate -30 (optional),5000,0.4922,0.54,0.4231
 SVM (HOG + Hu),erode 1px (optional),5000,0.155,0.2142,0.7603
+CNN,clean,5000,0.9042,0.905,0.0
+CNN,rotate +15,5000,0.8664,0.867,0.0378
+CNN,rotate -15,5000,0.8677,0.8682,0.0365
+CNN,dilate 1px,5000,0.3119,0.3862,0.5923
+CNN,rotate +30 (optional),5000,0.6156,0.6568,0.2886
+CNN,rotate -30 (optional),5000,0.6114,0.6626,0.2928
+CNN,erode 1px (optional),5000,0.029,0.1054,0.8752

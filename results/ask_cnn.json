@@ -1,0 +1,195 @@
+{
+  "extension": "ask when unsure",
+  "model": "cnn",
+  "split": "val",
+  "n": 5000,
+  "rule": "ask if p1 - p2 < t; choose t with max effective macro F1 and ask rate <= 10%",
+  "baseline_no_asking": {
+    "threshold": 0.0,
+    "ask_rate": 0.0,
+    "n_asked": 0,
+    "useful_questions": 0,
+    "unneeded_questions": 0,
+    "useless_questions": 0,
+    "effective_accuracy": 0.905,
+    "effective_macro_f1": 0.9042468439165721
+  },
+  "operating_point": {
+    "threshold": 0.3,
+    "ask_rate": 0.0904,
+    "n_asked": 452,
+    "useful_questions": 147,
+    "unneeded_questions": 230,
+    "useless_questions": 75,
+    "effective_accuracy": 0.9344,
+    "effective_macro_f1": 0.9342038310627098
+  },
+  "most_asked_pairs": [
+    {
+      "pair": "circle / hexagon",
+      "count": 138
+    },
+    {
+      "pair": "star / sun",
+      "count": 54
+    },
+    {
+      "pair": "house / triangle",
+      "count": 29
+    },
+    {
+      "pair": "hexagon / line",
+      "count": 25
+    },
+    {
+      "pair": "house / square",
+      "count": 19
+    },
+    {
+      "pair": "house / star",
+      "count": 19
+    },
+    {
+      "pair": "apple / circle",
+      "count": 16
+    },
+    {
+      "pair": "star / tree",
+      "count": 16
+    }
+  ],
+  "sweep": [
+    {
+      "threshold": 0.0,
+      "ask_rate": 0.0,
+      "n_asked": 0,
+      "useful_questions": 0,
+      "unneeded_questions": 0,
+      "useless_questions": 0,
+      "effective_accuracy": 0.905,
+      "effective_macro_f1": 0.9042468439165721
+    },
+    {
+      "threshold": 0.05,
+      "ask_rate": 0.015,
+      "n_asked": 75,
+      "useful_questions": 29,
+      "unneeded_questions": 26,
+      "useless_questions": 20,
+      "effective_accuracy": 0.9108,
+      "effective_macro_f1": 0.9101884907252249
+    },
+    {
+      "threshold": 0.1,
+      "ask_rate": 0.0326,
+      "n_asked": 163,
+      "useful_questions": 60,
+      "unneeded_questions": 68,
+      "useless_questions": 35,
+      "effective_accuracy": 0.917,
+      "effective_macro_f1": 0.9164908052916211
+    },
+    {
+      "threshold": 0.15,
+      "ask_rate": 0.048,
+      "n_asked": 240,
+      "useful_questions": 91,
+      "unneeded_questions": 95,
+      "useless_questions": 54,
+      "effective_accuracy": 0.9232,
+      "effective_macro_f1": 0.9228083634997605
+    },
+    {
+      "threshold": 0.2,
+      "ask_rate": 0.0616,
+      "n_asked": 308,
+      "useful_questions": 110,
+      "unneeded_questions": 137,
+      "useless_questions": 61,
+      "effective_accuracy": 0.927,
+      "effective_macro_f1": 0.9267169521179852
+    },
+    {
+      "threshold": 0.25,
+      "ask_rate": 0.0764,
+      "n_asked": 382,
+      "useful_questions": 131,
+      "unneeded_questions": 181,
+      "useless_questions": 70,
+      "effective_accuracy": 0.9312,
+      "effective_macro_f1": 0.9309235419703887
+    },
+    {
+      "threshold": 0.3,
+      "ask_rate": 0.0904,
+      "n_asked": 452,
+      "useful_questions": 147,
+      "unneeded_questions": 230,
+      "useless_questions": 75,
+      "effective_accuracy": 0.9344,
+      "effective_macro_f1": 0.9342038310627098
+    },
+    {
+      "threshold": 0.35,
+      "ask_rate": 0.1052,
+      "n_asked": 526,
+      "useful_questions": 166,
+      "unneeded_questions": 272,
+      "useless_questions": 88,
+      "effective_accuracy": 0.9382,
+      "effective_macro_f1": 0.9380937086826144
+    },
+    {
+      "threshold": 0.4,
+      "ask_rate": 0.1184,
+      "n_asked": 592,
+      "useful_questions": 176,
+      "unneeded_questions": 317,
+      "useless_questions": 99,
+      "effective_accuracy": 0.9402,
+      "effective_macro_f1": 0.9401400346497197
+    },
+    {
+      "threshold": 0.45,
+      "ask_rate": 0.135,
+      "n_asked": 675,
+      "useful_questions": 188,
+      "unneeded_questions": 375,
+      "useless_questions": 112,
+      "effective_accuracy": 0.9426,
+      "effective_macro_f1": 0.9425195334895106
+    },
+    {
+      "threshold": 0.5,
+      "ask_rate": 0.1546,
+      "n_asked": 773,
+      "useful_questions": 194,
+      "unneeded_questions": 457,
+      "useless_questions": 122,
+      "effective_accuracy": 0.9438,
+      "effective_macro_f1": 0.9437370894221775
+    },
+    {
+      "threshold": 0.55,
+      "ask_rate": 0.1754,
+      "n_asked": 877,
+      "useful_questions": 212,
+      "unneeded_questions": 530,
+      "useless_questions": 135,
+      "effective_accuracy": 0.9474,
+      "effective_macro_f1": 0.9473673326117478
+    },
+    {
+      "threshold": 0.6,
+      "ask_rate": 0.1974,
+      "n_asked": 987,
+      "useful_questions": 223,
+      "unneeded_questions": 623,
+      "useless_questions": 141,
+      "effective_accuracy": 0.9496,
+      "effective_macro_f1": 0.949589724012915
+    }
+  ],
+  "date": "2026-12-22",
+  "git_commit": "unknown"
+}

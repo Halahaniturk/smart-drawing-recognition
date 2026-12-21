@@ -13,6 +13,19 @@
         "line_f1": 0.7482,
         "line_items_left": 68
       }
+    },
+    "CNN": {
+      "all": {
+        "n": 5000,
+        "macro_f1": 0.9042,
+        "line_f1": 0.9451
+      },
+      "without_flagged": {
+        "n": 4561,
+        "macro_f1": 0.8742,
+        "line_f1": 0.6364,
+        "line_items_left": 68
+      }
     }
   }
 }

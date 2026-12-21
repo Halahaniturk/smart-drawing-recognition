@@ -146,6 +146,146 @@
         "apple": 0.1615
       },
       "drop_vs_clean": 0.7603
+    },
+    {
+      "model": "CNN",
+      "condition": "clean",
+      "n": 5000,
+      "macro_f1": 0.9042,
+      "accuracy": 0.905,
+      "per_class_f1": {
+        "circle": 0.8583,
+        "square": 0.9424,
+        "triangle": 0.9465,
+        "hexagon": 0.7969,
+        "star": 0.8902,
+        "line": 0.9451,
+        "house": 0.8787,
+        "sun": 0.9324,
+        "tree": 0.9085,
+        "apple": 0.9436
+      },
+      "drop_vs_clean": 0.0
+    },
+    {
+      "model": "CNN",
+      "condition": "rotate +15",
+      "n": 5000,
+      "macro_f1": 0.8664,
+      "accuracy": 0.867,
+      "per_class_f1": {
+        "circle": 0.7945,
+        "square": 0.8241,
+        "triangle": 0.9189,
+        "hexagon": 0.7478,
+        "star": 0.8658,
+        "line": 0.9418,
+        "house": 0.8338,
+        "sun": 0.9158,
+        "tree": 0.8984,
+        "apple": 0.9231
+      },
+      "drop_vs_clean": 0.0378
+    },
+    {
+      "model": "CNN",
+      "condition": "rotate -15",
+      "n": 5000,
+      "macro_f1": 0.8677,
+      "accuracy": 0.8682,
+      "per_class_f1": {
+        "circle": 0.7773,
+        "square": 0.8312,
+        "triangle": 0.9085,
+        "hexagon": 0.7286,
+        "star": 0.874,
+        "line": 0.9487,
+        "house": 0.8633,
+        "sun": 0.9225,
+        "tree": 0.9013,
+        "apple": 0.922
+      },
+      "drop_vs_clean": 0.0365
+    },
+    {
+      "model": "CNN",
+      "condition": "dilate 1px",
+      "n": 5000,
+      "macro_f1": 0.3119,
+      "accuracy": 0.3862,
+      "per_class_f1": {
+        "circle": 0.0039,
+        "square": 0.6839,
+        "triangle": 0.107,
+        "hexagon": 0.053,
+        "star": 0.5492,
+        "line": 0.0039,
+        "house": 0.364,
+        "sun": 0.1977,
+        "tree": 0.6724,
+        "apple": 0.4837
+      },
+      "drop_vs_clean": 0.5923
+    },
+    {
+      "model": "CNN",
+      "condition": "rotate +30 (optional)",
+      "n": 5000,
+      "macro_f1": 0.6156,
+      "accuracy": 0.6568,
+      "per_class_f1": {
+        "circle": 0.5917,
+        "square": 0.0118,
+        "triangle": 0.4509,
+        "hexagon": 0.5189,
+        "star": 0.8278,
+        "line": 0.9365,
+        "house": 0.5583,
+        "sun": 0.7808,
+        "tree": 0.7596,
+        "apple": 0.7194
+      },
+      "drop_vs_clean": 0.2886
+    },
+    {
+      "model": "CNN",
+      "condition": "rotate -30 (optional)",
+      "n": 5000,
+      "macro_f1": 0.6114,
+      "accuracy": 0.6626,
+      "per_class_f1": {
+        "circle": 0.5984,
+        "square": 0.0236,
+        "triangle": 0.2759,
+        "hexagon": 0.5864,
+        "star": 0.8144,
+        "line": 0.9389,
+        "house": 0.4969,
+        "sun": 0.8145,
+        "tree": 0.8247,
+        "apple": 0.7406
+      },
+      "drop_vs_clean": 0.2928
+    },
+    {
+      "model": "CNN",
+      "condition": "erode 1px (optional)",
+      "n": 5000,
+      "macro_f1": 0.029,
+      "accuracy": 0.1054,
+      "per_class_f1": {
+        "circle": 0.0,
+        "square": 0.0,
+        "triangle": 0.0,
+        "hexagon": 0.0,
+        "star": 0.0,
+        "line": 0.1831,
+        "house": 0.0,
+        "sun": 0.0079,
+        "tree": 0.0987,
+        "apple": 0.0
+      },
+      "drop_vs_clean": 0.8752
     }
   ]
 }

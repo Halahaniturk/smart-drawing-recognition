@@ -1,0 +1,11 @@
+val_index,true,predicted,confidence,top3,near_duplicate_flagged
+3440,house,line,0.99,line 0.99; star 0.01; hexagon 0.00,True
+4619,apple,line,0.988,line 0.99; star 0.01; square 0.00,True
+2993,line,sun,0.986,sun 0.99; star 0.01; line 0.01,False
+390,circle,apple,0.985,apple 0.99; house 0.01; hexagon 0.00,False
+2067,star,tree,0.984,tree 0.98; star 0.01; house 0.00,False
+4103,tree,line,0.983,line 0.98; hexagon 0.01; square 0.00,True
+1078,triangle,star,0.983,star 0.98; sun 0.01; apple 0.00,False
+548,square,line,0.982,line 0.98; hexagon 0.01; star 0.00,False
+2422,star,line,0.981,line 0.98; hexagon 0.01; star 0.00,True
+2891,line,star,0.98,star 0.98; house 0.01; line 0.00,False
