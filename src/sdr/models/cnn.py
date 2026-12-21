@@ -1,5 +1,5 @@
 
-"""CNN classifier for Smart Drawing Recognition."""
+"""CNN classifier with ambiguity-aware shape recognition."""
 
 import copy
 import numpy as np
@@ -81,9 +81,7 @@ class CNNClassifier:
             torch.rand(batch_size) * 30.0 - 15.0
         ) * (np.pi / 180.0)
 
-        translations = (
-            torch.rand(batch_size, 2) * 0.15 - 0.075
-        )
+        translations = torch.rand(batch_size, 2) * 0.15 - 0.075
 
         theta = torch.zeros(batch_size, 2, 3)
 
@@ -99,7 +97,8 @@ class CNNClassifier:
         )
 
         return F.grid_sample(
-            X, grid,
+            X,
+            grid,
             mode="bilinear",
             padding_mode="zeros",
             align_corners=False
@@ -193,6 +192,95 @@ class CNNClassifier:
 
     def predict(self, X):
         return self.predict_proba(X).argmax(axis=1).astype(np.int64)
+
+    def _is_valid_drawing(self, image, min_ink_ratio=0.015):
+        """Reject blank or extremely sparse drawings."""
+        image = np.asarray(image)
+
+        if image.ndim == 3:
+            image = image[0]
+
+        ink_ratio = np.count_nonzero(image > 20) / image.size
+
+        return ink_ratio >= min_ink_ratio
+
+    def predict_with_alternatives(
+        self,
+        X,
+        confidence_threshold=0.60,
+        margin_threshold=0.15,
+        min_second_confidence=0.20
+    ):
+        """
+        Return a clear prediction, two alternatives,
+        or a redraw request for an invalid drawing.
+        """
+        X = np.asarray(X)
+
+        if X.ndim == 4:
+            quality_images = X[:, 0]
+        else:
+            quality_images = X
+
+        probabilities = self.predict_proba(X)
+        results = []
+
+        for image, probs in zip(quality_images, probabilities):
+
+            # First check whether the drawing contains enough ink.
+            if not self._is_valid_drawing(image):
+                results.append({
+                    "status": "unclear",
+                    "message": "Drawing unclear. Please redraw your shape."
+                })
+                continue
+
+            ranked = np.argsort(probs)[::-1]
+
+            first = int(ranked[0])
+            second = int(ranked[1])
+
+            first_confidence = float(probs[first])
+            second_confidence = float(probs[second])
+
+            margin = first_confidence - second_confidence
+
+            # Only offer two choices if both predictions
+            # have meaningful confidence and are close.
+            if (
+                first_confidence < confidence_threshold
+                and second_confidence >= min_second_confidence
+                and margin < margin_threshold
+            ):
+                results.append({
+                    "status": "ambiguous",
+                    "message": "Which shape is closest to your drawing?",
+                    "options": [
+                        {
+                            "shape": CLASSES[first],
+                            "confidence": first_confidence
+                        },
+                        {
+                            "shape": CLASSES[second],
+                            "confidence": second_confidence
+                        }
+                    ]
+                })
+
+            elif first_confidence >= confidence_threshold:
+                results.append({
+                    "status": "recognized",
+                    "prediction": CLASSES[first],
+                    "confidence": first_confidence
+                })
+
+            else:
+                results.append({
+                    "status": "unclear",
+                    "message": "Drawing unclear. Please redraw your shape."
+                })
+
+        return results
 
     def config(self):
         return {
