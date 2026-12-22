@@ -1,0 +1,11 @@
+system,split,shape,total,classification_correct,e2e_original_correction,e2e_e3_correction
+"old SVM, no thickening",reporting,circle,100,0,0,0
+"old SVM, no thickening",reporting,hexagon,100,93,83,44
+"old SVM, no thickening",reporting,line,100,98,92,63
+"old SVM, no thickening",reporting,square,100,82,76,61
+"old SVM, no thickening",reporting,triangle,100,47,42,42
+"E1 SVM, 1 px thickening",reporting,circle,100,12,11,11
+"E1 SVM, 1 px thickening",reporting,hexagon,100,95,83,44
+"E1 SVM, 1 px thickening",reporting,line,100,98,92,63
+"E1 SVM, 1 px thickening",reporting,square,100,85,78,59
+"E1 SVM, 1 px thickening",reporting,triangle,100,93,77,77

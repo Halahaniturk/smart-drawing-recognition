@@ -1,0 +1,3 @@
+threshold,total,valid_count,success_count,mean_chamfer,median_chamfer,success_rate
+0.03,50,28,28,0.0118,0.0096,56.00000000000001
+0.05,50,28,28,0.0118,0.0096,56.00000000000001
