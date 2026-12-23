@@ -1,0 +1,6 @@
+shape,epsilon,total,valid_count,success_count,mean_chamfer,median_chamfer,success_rate
+circle,0.01,100,80,78,0.029722,0.023196,78.0
+hexagon,0.04,100,45,45,0.011973,0.010862,45.0
+line,0.01,100,65,63,0.012037,0.006978,63.0
+square,0.01,100,69,65,0.036596,0.030526,65.0
+triangle,0.04,100,82,82,0.015994,0.014667,82.0
